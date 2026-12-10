@@ -282,7 +282,7 @@ function parseBookedHours(data) {
 
 function normalizeQuote(quoteData) {
   if (!quoteData || typeof quoteData !== "object") {
-    return { lines: [{}], subtotal: 0, gst: 0, total_amount: 0 };
+    return { lines: [{}], subtotal: 0, gst: 0, total: 0, total_amount: 0 };
   }
   var lines = Array.isArray(quoteData.lines) ? quoteData.lines : [];
   if (lines.length === 0) {
@@ -310,7 +310,7 @@ function normalizeQuote(quoteData) {
   } else {
     total = Number(subtotal) + Number(gst);
   }
-  return { lines: lines, subtotal: subtotal, gst: gst, total_amount: total };
+  return { lines: lines, subtotal: subtotal, gst: gst, total: total, total_amount: total };
 }
 
 function clearSelection() {
