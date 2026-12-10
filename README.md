@@ -46,6 +46,7 @@ Copy `.env.example` to `.env` for local reference (the app itself reads real env
 | GET | `/api/courts` | No | List active courts. Optional `?sport=` filter (exact, case-insensitive). |
 | GET | `/api/courts/<id>` | No | Get one active court by id. Inactive or unknown ids return 404 `Court not found`. |
 | GET | `/api/courts/<id>/slots?date=YYYY-MM-DD` | No | Sixteen hourly slots (06:00-21:00 start hours) with availability for a date. |
+| GET | `/api/quote?court_id=<id>&date=YYYY-MM-DD&start_hour=<6-21>&hours=<1-3>` | No | Public price quote: per-hour `lines`, `subtotal`, `gst` and `total` computed by `pricing.quote`. |
 | POST | `/api/auth/register` | No | Register a customer with JSON `{name, email, password}`. Always creates a `customer`. Returns 201 and logs the user in. |
 | POST | `/api/auth/login` | No | Log in with JSON `{email, password}`. Unknown email and wrong password both return the same 401 error. |
 | POST | `/api/auth/logout` | No | Clear the session. |

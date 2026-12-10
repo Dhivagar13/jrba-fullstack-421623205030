@@ -1,6 +1,7 @@
 // quote.js - price-quote helpers for the booking page (written by the previous developer)
 // Works in the browser (as a normal <script>) and in Node.js (for tests).
 
+// AI-assisted (OpenCode), checked by me with the IST midnight Node test
 function todayISO(now) {
   // Today's date in India as YYYY-MM-DD - the default value of the date box
   now = now || new Date();

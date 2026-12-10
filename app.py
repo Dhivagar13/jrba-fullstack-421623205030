@@ -47,6 +47,7 @@ def get_db():
     return db
 
 
+# AI-assisted (OpenCode), checked by me against Task 1 check-yourself cases
 def init_db():
     schema_sql = (BASE_DIR / "schema.sql").read_text(encoding="utf-8")
     seed_sql = (BASE_DIR / "seed.sql").read_text(encoding="utf-8")
@@ -68,6 +69,7 @@ if not os.path.exists(DATABASE_PATH):
     init_db()
 
 
+# AI-assisted (OpenCode), checked by me with bad-date and bad-type requests
 def parse_date(value):
     if not isinstance(value, str) or not DATE_RE.match(value):
         return None
@@ -324,6 +326,7 @@ def get_court_slots(court_id):
     )
 
 
+# AI-assisted (OpenCode), checked by me against the Task 4 quote contract cases
 @app.route("/api/quote")
 def get_quote():
     details = {}

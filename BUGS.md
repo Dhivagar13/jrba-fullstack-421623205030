@@ -1,0 +1,12 @@
+# Bugs fixed
+
+The starter files were committed first with the message `Add starter pricing.py and quote.js (with bugs)`. Each bug below was fixed in its own `Fix:` commit together with the test that proves it. The API contract (not either implementation) was treated as the source of truth.
+
+| # | Ticket | Side | Cause in the code | Fix | Test that proves it |
+| --- | --- | --- | --- | --- | --- |
+| T1 | "Every quote on the page says Validation failed." | contract (client breaks it) | `buildQuoteUrl()` sent `start=18` but the `/api/quote` contract requires `start_hour`, so the server reported the parameter as missing/invalid. | Renamed the query parameter to `start_hour` in `static/quote.js`. | `buildQuoteUrl uses contract parameter names` in `tests/quote.test.js` |
+| T2 | "Once the quote appears, the total shows ₹NaN." | contract (client breaks it) | `quoteSummary()` read `quote.total_amount`, but the contract returns the total as `total`; `Number(undefined)` formats as `NaN`. | Read `quote.total` in `static/quote.js`. | `quoteSummary uses total field from API contract` in `tests/quote.test.js` |
+| T3 | "A 6 PM booking on a weekday was charged the normal price, but 6 PM is peak time." | server | `is_peak()` used `hour > PEAK_FROM`, so hour 18 was not treated as peak. | Changed to `hour >= PEAK_FROM` in `pricing.py`. | `test_peak_hours_start_at_1800` in `tests/test_app.py` |
+| T4 | "Nobody can book the 9 PM slot - it says the arena closes at 22:00." | server | `check_slot()` used `start_hour + hours >= CLOSE_HOUR`, rejecting a booking that ends exactly at 22:00. | Changed to `>` so ending at 22:00 is allowed, in `pricing.py`. | `test_nine_pm_slot_for_one_hour_is_allowed` in `tests/test_app.py` |
+| T5 | "Cricket Net, 7 PM on a Monday: the page says GST ₹67. Our accountant says ₹68." | server | GST used `int(subtotal * 18 / 100)`, truncating 67.5 to 67 instead of rounding to the nearest rupee. | Round half up with integer arithmetic: `(subtotal * GST_PERCENT + 50) // 100` in `pricing.py`. | `test_gst_rounds_to_nearest_rupee_half_up` in `tests/test_app.py` |
+| T6 | "When I open the site after midnight, the date box shows yesterday's date." | client | `todayISO()` used `toISOString()` (UTC), so early-morning IST still showed the previous UTC date. | Format the date in the `Asia/Kolkata` time zone with `Intl.DateTimeFormat(...).formatToParts()` in `static/quote.js`. | `todayISO returns date in India (IST)` in `tests/quote.test.js` |

@@ -87,6 +87,7 @@ function extractList(data, keys) {
   return [];
 }
 
+// AI-assisted (OpenCode), checked by me in the browser with 401/400/409 responses
 function errorMessageFrom(data, fallback) {
   var fallbackText = fallback || "Something went wrong. Please try again.";
   if (!data || typeof data !== "object") {
