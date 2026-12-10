@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JRBA Sports Arena - Book a Court</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">JRBA Sports Arena</p>
+      <h1>Book a court</h1>
+      <p class="subtitle">Choose a court and date, pick a starting hour, then book.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-labelledby="account-heading">
+      <h2 id="account-heading">Your account</h2>
+      <p id="user-info" class="user-info"></p>
+      <button type="button" id="logout-btn" class="btn-secondary" hidden>Logout</button>
+
+      <div class="forms-grid">
+        <form id="login-form" class="form" novalidate>
+          <h3>Log in</h3>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <form id="register-form" class="form" novalidate>
+          <h3>Create account</h3>
+          <div class="field">
+            <label for="reg-name">Name</label>
+            <input id="reg-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn-primary">Register</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="booking-heading">
+      <h2 id="booking-heading">Choose a slot</h2>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="court-select">Court</label>
+          <select id="court-select" name="court"></select>
+        </div>
+        <div class="field">
+          <label for="date-input">Date</label>
+          <input id="date-input" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="hours-select">Hours</label>
+          <select id="hours-select" name="hours">
+            <option value="1">1 hour</option>
+            <option value="2" selected>2 hours</option>
+            <option value="3">3 hours</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="hint">Slots run from 6 AM to 9 PM starting hours. Booked slots cannot be selected.</p>
+      <div id="slots" class="slots" role="group" aria-label="Available slots"></div>
+      <p id="quote" class="quote" aria-live="polite"></p>
+      <button type="button" id="book-btn" class="btn-primary book-btn">Book selected slot</button>
+    </section>
+
+    <section class="card" aria-labelledby="my-bookings-heading">
+      <h2 id="my-bookings-heading">My bookings</h2>
+      <ul id="my-bookings" class="bookings-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>JRBA Sports Arena booking page</p>
+    </div>
+  </footer>
+
+  <script src="/static/quote.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
