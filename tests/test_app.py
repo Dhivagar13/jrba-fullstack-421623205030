@@ -374,3 +374,11 @@ def test_peak_hours_start_at_1800():
     # Turf A weekday 18:00 1h: 1200 * 1.25 = 1500, GST 270, total 1770
     assert pricing.quote(1200, "2026-12-14", 18, 1)["total"] == 1770
     assert pricing.quote(1200, "2026-12-14", 18, 1)["lines"] == [{"hour": 18, "rate": 1500}]
+
+
+def test_nine_pm_slot_for_one_hour_is_allowed():
+    assert pricing.check_slot(21, 1) is None
+    assert pricing.check_slot(20, 2) is None
+    assert pricing.check_slot(20, 3) == "Arena closes at 22:00"
+    # Badminton Court 2 weekday 21:00 1h: 400 peak -> 500, GST 90, total 590
+    assert pricing.quote(400, "2026-12-15", 21, 1)["total"] == 590
