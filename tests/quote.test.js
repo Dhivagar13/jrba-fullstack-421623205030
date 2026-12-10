@@ -20,3 +20,10 @@ test("formatRupees thousands", () => {
 test("formatRupees Indian grouping", () => {
   assert.strictEqual(q.formatRupees(125000), "₹1,25,000");
 });
+
+test("buildQuoteUrl uses contract parameter names", () => {
+  assert.strictEqual(
+    q.buildQuoteUrl(1, "2026-12-12", 18, 2),
+    "/api/quote?court_id=1&date=2026-12-12&start_hour=18&hours=2"
+  );
+});
