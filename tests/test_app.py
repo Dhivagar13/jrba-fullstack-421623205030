@@ -382,3 +382,12 @@ def test_nine_pm_slot_for_one_hour_is_allowed():
     assert pricing.check_slot(20, 3) == "Arena closes at 22:00"
     # Badminton Court 2 weekday 21:00 1h: 400 peak -> 500, GST 90, total 590
     assert pricing.quote(400, "2026-12-15", 21, 1)["total"] == 590
+
+
+def test_gst_rounds_to_nearest_rupee_half_up():
+    # Cricket Net weekday 19:00 1h: 300 peak -> 375, GST 18% = 67.5 -> 68, total 443
+    result = pricing.quote(300, "2026-12-14", 19, 1)
+    assert result["lines"] == [{"hour": 19, "rate": 375}]
+    assert result["subtotal"] == 375
+    assert result["gst"] == 68
+    assert result["total"] == 443
