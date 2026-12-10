@@ -38,3 +38,9 @@ test("quoteSummary uses total field from API contract", () => {
     "1 hour: ₹375 + GST ₹68 = ₹443"
   );
 });
+
+test("todayISO returns date in India (IST)", () => {
+  // 2026-12-12T20:00:00Z is 01:30 on 2026-12-13 in Asia/Kolkata
+  assert.strictEqual(q.todayISO(new Date("2026-12-12T20:00:00Z")), "2026-12-13");
+  assert.strictEqual(q.todayISO(new Date("2026-12-12T10:00:00Z")), "2026-12-12");
+});
