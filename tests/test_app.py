@@ -366,3 +366,11 @@ def test_admin_bookings_staff_bad_date(client):
     body = response.get_json()
     assert body["error"] == "Validation failed"
     assert "date" in body["details"]
+
+
+def test_peak_hours_start_at_1800():
+    assert pricing.is_peak(17) is False
+    assert pricing.is_peak(18) is True
+    # Turf A weekday 18:00 1h: 1200 * 1.25 = 1500, GST 270, total 1770
+    assert pricing.quote(1200, "2026-12-14", 18, 1)["total"] == 1770
+    assert pricing.quote(1200, "2026-12-14", 18, 1)["lines"] == [{"hour": 18, "rate": 1500}]
