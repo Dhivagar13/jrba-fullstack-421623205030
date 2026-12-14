@@ -10,7 +10,10 @@ from flask import Flask, jsonify, request, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_PATH = os.environ.get("DATABASE_PATH", "arena.db")
+# Serverless hosts (e.g. Vercel) have a read-only app directory; only /tmp is writable there.
+DATABASE_PATH = os.environ.get("DATABASE_PATH") or (
+    "/tmp/arena.db" if os.environ.get("VERCEL") else "arena.db"
+)
 APP_ENV = os.environ.get("APP_ENV", "development")
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-secret")
 
