@@ -79,7 +79,7 @@ main.container {
   border-radius: var(--radius);
   padding: 20px;
   margin: 0 0 18px;
-  box-shadow: 0 1px 3px rgba(23, 38, 29, 0.06);
+  box-shadow: 0 1px 3px rgba(23, 38, 29, 0.07), 0 10px 28px rgba(23, 38, 29, 0.05);
 }
 
 .card h2 {
@@ -215,6 +215,55 @@ button {
   font-size: 0.92rem;
 }
 
+.court-info {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.court-info:empty {
+  display: none;
+}
+
+.slot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.slot-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.slot-swatch {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+
+.slot-swatch-available {
+  background: var(--accent-soft);
+  border-color: #b7d0bc;
+}
+
+.slot-swatch-booked {
+  background: var(--booked-bg);
+  border-color: var(--line);
+}
+
+.slot-swatch-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .slots {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -281,6 +330,20 @@ button {
   color: var(--accent-hover);
 }
 
+.quote-breakdown {
+  margin-top: 8px;
+}
+
+.quote-breakdown:empty {
+  display: none;
+}
+
+.quote-breakdown-line {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .bookings-list {
   list-style: none;
   margin: 0;
@@ -301,6 +364,24 @@ button {
 .bookings-list li:first-child {
   border-top: 0;
   padding-top: 2px;
+}
+
+#admin-load-btn {
+  margin-bottom: 6px;
+}
+
+#admin-status {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#admin-status:empty {
+  display: none;
+}
+
+#admin-bookings {
+  margin-top: 4px;
 }
 
 .cancel-btn {
@@ -354,7 +435,7 @@ button:disabled {
   }
 
   .controls-grid {
-    grid-template-columns: 1.4fr 1fr 0.8fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .slots {
@@ -376,6 +457,12 @@ button:disabled {
 
   .card {
     padding: 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .controls-grid {
+    grid-template-columns: 1fr 1.4fr 1fr 0.8fr;
   }
 }
 

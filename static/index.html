@@ -12,7 +12,7 @@
     <div class="container">
       <p class="eyebrow">JRBA Sports Arena</p>
       <h1>Book a court</h1>
-      <p class="subtitle">Choose a court and date, pick a starting hour, then book.</p>
+      <p class="subtitle">Choose a court and date, pick a starting hour, then book. In Salem, open 6 AM–10 PM.</p>
     </div>
   </header>
 
@@ -61,6 +61,15 @@
       <h2 id="booking-heading">Choose a slot</h2>
       <div class="controls-grid">
         <div class="field">
+          <label for="sport-filter">Sport</label>
+          <select id="sport-filter" name="sport">
+            <option value="" selected>All sports</option>
+            <option value="Football">Football</option>
+            <option value="Badminton">Badminton</option>
+            <option value="Cricket">Cricket</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="court-select">Court</label>
           <select id="court-select" name="court"></select>
         </div>
@@ -78,9 +87,17 @@
         </div>
       </div>
 
+      <p id="court-info" class="court-info" aria-live="polite"></p>
+
       <p class="hint">Slots run from 6 AM to 9 PM starting hours. Booked slots cannot be selected.</p>
+      <div class="slot-legend" aria-label="Slot legend">
+        <span class="slot-legend-item"><span class="slot-swatch slot-swatch-available" aria-hidden="true"></span>Available</span>
+        <span class="slot-legend-item"><span class="slot-swatch slot-swatch-booked" aria-hidden="true"></span>Booked</span>
+        <span class="slot-legend-item"><span class="slot-swatch slot-swatch-selected" aria-hidden="true"></span>Selected</span>
+      </div>
       <div id="slots" class="slots" role="group" aria-label="Available slots"></div>
       <p id="quote" class="quote" aria-live="polite"></p>
+      <div id="quote-breakdown" class="quote-breakdown"></div>
       <button type="button" id="book-btn" class="btn-primary book-btn">Book selected slot</button>
     </section>
 
@@ -88,11 +105,22 @@
       <h2 id="my-bookings-heading">My bookings</h2>
       <ul id="my-bookings" class="bookings-list"></ul>
     </section>
+
+    <section id="admin-panel" class="card" hidden aria-labelledby="admin-heading">
+      <h2 id="admin-heading">Staff: bookings for a day</h2>
+      <div class="field">
+        <label for="admin-date">Date</label>
+        <input id="admin-date" name="admin-date" type="date">
+      </div>
+      <button type="button" id="admin-load-btn" class="btn-secondary">View bookings</button>
+      <p id="admin-status" aria-live="polite"></p>
+      <ul id="admin-bookings" class="bookings-list"></ul>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>JRBA Sports Arena booking page</p>
+      <p>JRBA Sports Arena booking page - Salem, open 6 AM–10 PM</p>
     </div>
   </footer>
 
